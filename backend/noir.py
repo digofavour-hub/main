@@ -148,13 +148,20 @@ def generate_aggregated_proof(
     cmd = [
         "bash",
         str(BATCH_SCRIPT_PATH),
+        "--secrets-stdin",
+        "--video-hashes",
         *video_hashes,
-        credential_secret,
-        nullifier_secret,
     ]
+    secrets_payload = json.dumps(
+        {
+            "credential_secret": credential_secret,
+            "nullifier_secret": nullifier_secret,
+        }
+    )
 
     completed = subprocess.run(
         cmd,
+        input=secrets_payload,
         cwd=ROOT_DIR,
         check=False,
         capture_output=True,
